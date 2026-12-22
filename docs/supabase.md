@@ -4,13 +4,23 @@ Sem estas variáveis o app funciona em **modo local** (tudo no `localStorage`), 
 
 ## 1. Criar o projeto
 1. Em supabase.com, crie um projeto gratuito.
-2. **SQL Editor** → cole e rode `supabase/migrations/0001_init.sql` (tabelas, RLS e a função de excluir conta).
+2. **SQL Editor** → abra o arquivo `supabase/migrations/0001_init.sql` no GitHub, copie **todo o conteúdo do arquivo**
+   (não o nome dele) e cole no editor; clique em Run. Cria as tabelas, a RLS e a função de excluir conta.
 3. **Project Settings → API**: copie a **Project URL** e a **anon public key**.
    Nunca use a `service_role key` no app nem a commite.
 
-## 2. E-mail com código (importante)
-O app pede um **código numérico** (`signInWithOtp` + `verifyOtp`). O modelo padrão de e-mail só traz o link, então:
-**Authentication → Emails → Templates → Magic Link** e inclua o código no texto:
+## 2. E-mail: link (sem SMTP) ou código (com SMTP)
+**Atenção:** em projetos novos do plano gratuito, o Supabase **não deixa editar os modelos de e-mail** enquanto não houver SMTP próprio
+(aparece um aviso pedindo para configurar o SMTP). Há dois caminhos:
+
+- **Sem SMTP (testes):** não mexa nos modelos. O e-mail padrão traz só um **link**; a pessoa clica nele, no mesmo aparelho, e entra.
+  O app já funciona assim. O link volta para o endereço do app, que precisa estar em *Site URL / Redirect URLs* (passo 3).
+  O envio padrão só entrega para e-mails da equipe do projeto e tem limite baixo.
+- **Com SMTP (produção):** configure o SMTP (passo 4); aí o modelo pode ser editado e o e-mail passa a trazer também o código,
+  que o app aceita. O texto abaixo vale só para este caminho.
+
+O app aceita **link e código** (`signInWithOtp` + `verifyOtp`). Para o código aparecer no e-mail, edite o modelo um **código numérico** (`signInWithOtp` + `verifyOtp`). O modelo padrão de e-mail só traz o link, então:
+**Authentication → Emails → Templates → Magic Link** (requer SMTP próprio) e inclua o código no texto:
 
 ```html
 <h2>Seu código de acesso</h2>
@@ -48,7 +58,7 @@ e quem protege os dados é a RLS.
 - **Excluir conta** chama `delete_my_account()`, que apaga o usuário e, em cascata, tudo dele (LGPD).
 
 ## Checklist de teste com o projeto real
-- [ ] Pedir código → chega e-mail com o código → entrar.
+- [ ] Pedir o acesso → chega o e-mail → clicar no link (ou digitar o código, se o modelo tiver) → entrar.
 - [ ] Criar perfil, adicionar livro, abrir em outro navegador/aparelho: os dados aparecem.
 - [ ] Remover livro e escolher favorito: refletem no outro aparelho após recarregar.
 - [ ] Tentar ler dados de outro usuário (com outra conta): deve voltar vazio.

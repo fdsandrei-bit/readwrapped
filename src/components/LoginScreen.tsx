@@ -71,7 +71,7 @@ export function LoginScreen({ db, onGuest }: Props) {
       <div className="hero">
         <p className="eyebrow">Meu Ano em Livros</p>
         <h1 id="login-title">Entrar</h1>
-        <p className="lead">Entre com o seu e-mail para guardar seus livros na nuvem e abrir em qualquer aparelho. Sem senha: enviamos um código para você.</p>
+        <p className="lead">Entre com o seu e-mail para guardar seus livros na nuvem e abrir em qualquer aparelho. Sem senha: enviamos um e-mail com o acesso.</p>
       </div>
 
       {step === 'email' ? (
@@ -94,7 +94,8 @@ export function LoginScreen({ db, onGuest }: Props) {
       ) : (
         <form className="card form" onSubmit={verify} noValidate>
           <p className="muted" role="status">
-            Enviamos um código para <strong>{email}</strong>. Digite-o abaixo (confira também o spam).
+            Enviamos um e-mail para <strong>{email}</strong> (confira também o spam). Abra-o <strong>neste mesmo aparelho</strong> e clique no link para entrar.
+            Se o e-mail trouxer um código, digite-o abaixo.
           </p>
           <label className="field">
             <span>Código do e-mail</span>
