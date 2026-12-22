@@ -3,11 +3,12 @@ import type { CountryBenchmark } from '../types';
 /**
  * Benchmarks de livros lidos por ano.
  * ATENÇÃO: as fontes usam metodologias, anos e públicos diferentes. Trate como aproximação.
- * Brasil (4,36) = livros por LEITOR nos últimos 3 meses (Retratos da Leitura 2024) — não é média anual.
+ * Brasil (7,91) = livros por ano entre LEITORES declarados, inteiros (4,22) ou em partes (3,69) — Retratos da Leitura 2024 (em 2019: 9,08).
+ *   Não é a média da população toda (3,96), que inclui quem não lê.
  * Decisão pendente: ver README ("Benchmark do Brasil").
  */
 export const BENCHMARKS: CountryBenchmark[] = [
-  { countryCode: 'BR', countryName: 'Brasil', of: 'do Brasil', to: 'ao Brasil', avgBooksPerYear: 4.36, source: 'Instituto Pró-Livro — Retratos da Leitura no Brasil, 6ª edição, 2024 (livros por leitor nos últimos 3 meses)', isDefault: true },
+  { countryCode: 'BR', countryName: 'Brasil', of: 'do Brasil', to: 'ao Brasil', avgBooksPerYear: 7.91, source: 'Instituto Pró-Livro — Retratos da Leitura no Brasil, 6ª edição, 2024 (média anual entre leitores declarados, livros inteiros ou em partes)', isDefault: true },
   { countryCode: 'US', countryName: 'Estados Unidos', of: 'dos Estados Unidos', to: 'aos Estados Unidos', avgBooksPerYear: 12, source: 'Pew Research Center, 2016' },
   { countryCode: 'CA', countryName: 'Canadá', of: 'do Canadá', to: 'ao Canadá', avgBooksPerYear: 17, source: 'Department of Canadian Heritage / BookNet Canada, 2005' },
   { countryCode: 'FR', countryName: 'França', of: 'da França', to: 'à França', avgBooksPerYear: 17, source: 'Ipsos para o Centre National du Livre, 2019' },

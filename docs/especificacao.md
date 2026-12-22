@@ -208,7 +208,7 @@ Foram incluídos apenas os países da lista pedida para os quais foi possível l
 
 | País | Média de livros/ano | Fonte | Ano |
 |---|---|---|---|
-| **Brasil** (default) | 4,36 — ⚠️ é livros **por leitor nos últimos 3 meses**, não uma média anual (ver nota abaixo) | Instituto Pró-Livro — Retratos da Leitura no Brasil, 6ª edição | 2024 |
+| **Brasil** (default) | 7,91 — média **anual entre leitores declarados** (4,22 inteiros + 3,69 em partes); em 2019 era 9,08 (ver nota abaixo) | Instituto Pró-Livro — Retratos da Leitura no Brasil, 6ª edição | 2024 |
 | Estados Unidos | 12 | Pew Research Center — "Book Reading 2016" | 2016 |
 | Canadá | 17 | Department of Canadian Heritage / BookNet Canada | 2005 |
 | França | 17 | Ipsos para o Centre National du Livre | 2019 |
@@ -221,7 +221,7 @@ Foram incluídos apenas os países da lista pedida para os quais foi possível l
 | Portugal | 8,5 | CERLALC | 2012 |
 | Reino Unido | 15 | Compilação CEOWORLD Magazine / World Population Review | 2024 |
 
-> **Correção da versão anterior:** a versão 1 descrevia o 4,36 como "ajustado para ano", mas nenhum ajuste foi feito. A pesquisa de 2024 mede livros por leitor em 3 meses, e as demais linhas são, em geral, médias anuais. Usar 4,36 como média anual do Brasil distorce a comparação (e o selo "Leitor Voraz", que usa esse valor). **Decisão pendente:** a edição de 2019 da mesma pesquisa reporta cerca de 5 livros por ano por brasileiro, sendo ~2,5 lidos inteiros; vale escolher qual métrica será o benchmark anual do Brasil e rotular de forma explícita no produto. Até lá, o JSON do prompt mantém 4,36 com a descrição correta.
+> **Decisão (dez/2026):** o benchmark do Brasil é a média anual **entre leitores declarados**: 7,91 livros por ano em 2024 (9,08 em 2019), somando livros inteiros e em partes. Valores que NÃO devem ser usados como média anual: 4,36 (por leitor, últimos 3 meses) e 3,96 (população toda, inclui quem não lê). A comparação vale para quem lê; os demais países têm metodologias diferentes (ver aviso em cada comparação). O selo "Leitor Voraz" usa esse valor como referência (mais que o dobro, ~15,8 livros/ano).
 
 ### 6.2 Tabela secundária (opcional, % de adultos que leem ≥1 livro/ano)
 Não entra nos cálculos. Suíça aparece entre os países com maior percentual da Europa (Eurostat) e os EUA em 75% (Pew, 2022). Alemanha, Rússia e Polônia ficam de fora até haver fonte primária comparável.

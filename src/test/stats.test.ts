@@ -141,7 +141,7 @@ describe('pickBadge', () => {
   const today = D('2026-07-01');
   it('Voraz quando a projeção dobra o benchmark do Brasil', () => {
     const many = Array.from({ length: 20 }, (_, i) => book({ finishDate: `2026-0${(i % 6) + 1}-10` }));
-    expect(pickBadge(computeStats(many, 2026, today), 4.36).id).toBe('voraz');
+    expect(pickBadge(computeStats(many, 2026, today), 7.91).id).toBe('voraz');
   });
   it('Constante com livros em 10 meses ou mais (ano fechado)', () => {
     const months = Array.from({ length: 10 }, (_, i) => book({ finishDate: `2025-${String(i + 1).padStart(2, '0')}-10` }));
