@@ -4,3 +4,6 @@ dist
 *.log
 e2e/screenshots
 .vite
+dist-sb
+.env
+.env.local
