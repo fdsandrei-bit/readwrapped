@@ -12,6 +12,7 @@ interface Props {
   profile: Profile;
   books: BookEntry[];
   onBack: () => void;
+  onFavoriteChange?: (year: number, bookId: string) => void;
 }
 
 const BIG_TEST_IDS: Partial<Record<SlideId, string>> = {
@@ -23,7 +24,7 @@ const BIG_TEST_IDS: Partial<Record<SlideId, string>> = {
   badge: 'badge-label',
 };
 
-export function ResultsCarousel({ profile, books, onBack }: Props) {
+export function ResultsCarousel({ profile, books, onBack, onFavoriteChange }: Props) {
   const today = useMemo(() => new Date(), []);
   const nowYear = today.getFullYear();
   const years = useMemo(() => yearsWithBooks(books), [books]);
@@ -46,6 +47,7 @@ export function ResultsCarousel({ profile, books, onBack }: Props) {
 
   function chooseFavorite(id: string) {
     saveFavorite(year, id);
+    onFavoriteChange?.(year, id);
     setFavorites((prev) => ({ ...prev, [String(year)]: id }));
   }
 

@@ -6,9 +6,11 @@ interface Props {
   initial: Profile | null;
   onSubmit: (profile: Profile) => void;
   onCancel?: () => void;
+  /** conta na nuvem ativa: muda o texto sobre onde ficam os dados */
+  cloud?: boolean;
 }
 
-export function ProfileScreen({ initial, onSubmit, onCancel }: Props) {
+export function ProfileScreen({ initial, onSubmit, onCancel, cloud }: Props) {
   const [name, setName] = useState(initial?.name ?? '');
   const [age, setAge] = useState(initial ? String(initial.age) : '');
   const [country, setCountry] = useState(initial?.countryCode ?? DEFAULT_COUNTRY);
@@ -32,7 +34,7 @@ export function ProfileScreen({ initial, onSubmit, onCancel }: Props) {
       <div className="hero">
         <p className="eyebrow">Meu Ano em Livros</p>
         <h1 id="profile-title">{initial ? 'Editar perfil' : 'Vamos começar'}</h1>
-        <p className="lead">Conte um pouco sobre você. Usamos isso só para personalizar e comparar a sua leitura. Os dados ficam neste navegador.</p>
+        <p className="lead">Conte um pouco sobre você. Usamos isso só para personalizar e comparar a sua leitura. {cloud ? 'Seus dados ficam salvos na sua conta.' : 'Os dados ficam neste navegador.'}</p>
       </div>
 
       <form className="card form" onSubmit={submit} noValidate>

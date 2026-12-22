@@ -43,6 +43,10 @@ export function loadFavorites(): Record<string, string> {
   }
 }
 
+export function saveFavorites(map: Record<string, string>): void {
+  writeRaw('favorites', JSON.stringify(map));
+}
+
 export function saveFavorite(year: number, bookId: string | null): void {
   const map = loadFavorites();
   if (bookId) map[String(year)] = bookId;

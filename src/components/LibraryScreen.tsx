@@ -89,7 +89,7 @@ export function LibraryScreen({ profile, books, justAddedId, onAdd, onShowResult
       </ul>
 
       <footer className="foot">
-        <button type="button" className="link danger" onClick={() => window.confirm('Apagar seu perfil, seus livros e o cache deste navegador?') && onReset()}>
+        <button type="button" className="link danger" onClick={() => window.confirm('Apagar seu perfil e seus livros (na nuvem também, se você estiver com conta) e o cache deste navegador?') && onReset()}>
           Apagar meus dados
         </button>
       </footer>
