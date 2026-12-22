@@ -58,6 +58,10 @@ export interface BookEntry {
 export interface CountryBenchmark {
   countryCode: string;
   countryName: string;
+  /** "do Brasil", "dos Estados Unidos", "da França", "de Portugal" */
+  of: string;
+  /** "ao Brasil", "aos Estados Unidos", "à França", "a Portugal" */
+  to: string;
   avgBooksPerYear: number;
   source: string;
   isDefault?: boolean;

@@ -10,7 +10,18 @@ Um "Wrapped" de leitura pessoal, no estilo do Spotify Wrapped, que funciona **em
 2. **Primeiro livro**: busca pelo título → escolhe a obra → escolhe a **edição por editora** → informa as datas. Nada de digitar dados do livro (só no cadastro manual, que é o último recurso).
 3. **Resultados**: o botão **"Ver meus resultados"** é liberado assim que existe **1 livro** e continua disponível com 2, 3, 4… livros. Antes do primeiro livro ele aparece desabilitado.
 
-Os resultados são um carrossel de 8 cartões: total de livros e páginas, páginas por dia, favoritos (categoria, autor e editora), projeção até o fim do ano, comparação com o Brasil, comparação com outro país à escolha, comparação por faixa etária e selo de leitor. Tudo funciona com um único livro; a projeção avisa quando há poucos dados.
+Os resultados são um carrossel de 9 cartões: total de livros e páginas **com as capas de todos os livros lidos**, páginas por dia, destaques (categoria, autor e editora), projeção até o fim do ano, comparação com o Brasil, comparação com outro país à escolha, comparação por faixa etária, selo de leitor e **livro favorito do ano** (a pessoa escolhe entre as capas; com um único livro ele já vem escolhido). Tudo funciona com um único livro; a projeção avisa quando há poucos dados.
+
+## Compartilhar
+
+Cada cartão vira uma imagem vertical **PNG 1080×1920** (formato de stories), gerada no próprio navegador com canvas, sem dependências e sem servidor:
+
+- **Compartilhar** abre o menu nativo do celular (Web Share com arquivo) e só aparece onde o navegador suporta.
+- **Baixar imagem** salva o PNG para postar manualmente; é o caminho no computador.
+- O cartão do livro favorito só pode ser compartilhado depois de escolher o livro.
+- Com muitos livros, a grade do cartão 1 mostra até 48 capas e um bloco "+N" com o restante.
+- O texto da imagem é o mesmo da tela (um único modelo alimenta as duas), então não há divergência.
+- A escolha do favorito fica salva por ano no `localStorage`.
 
 ## Como rodar
 
@@ -27,6 +38,7 @@ Teste de ponta a ponta (opcional, usa as APIs **simuladas**; precisa de Python c
 ```bash
 npm run build && npx vite preview --port 4173 &
 python3 -I e2e/flow.py      # CHROME_PATH e BASE_URL são configuráveis por variável de ambiente
+python3 -I e2e/share.py     # imagens de compartilhamento, capas e favorito (precisa de Pillow)
 ```
 
 ## Fontes de dados dos livros
@@ -46,12 +58,14 @@ A Amazon foi descartada: a API de catálogo atual (Creators API) exige conta de 
 ```
 src/
   App.tsx                    fluxo de telas (perfil → adicionar → biblioteca → resultados)
-  components/                ProfileScreen, AddBookFlow, LibraryScreen, ResultsCarousel, Cover
+  components/                ProfileScreen, AddBookFlow, LibraryScreen, ResultsCarousel, SlideView, Cover
   lib/                       lógica pura: stats, editions, pages, category, normalize
+                             + slides (modelo dos 9 cartões) e share (imagem em canvas)
                              + booksApi (rede), cache e storage (localStorage)
   data/benchmarks.ts         benchmarks por país
   test/                      testes unitários
 e2e/flow.py                  fluxo completo no navegador com APIs simuladas
+e2e/share.py                 compartilhamento: PNGs, capas, favorito, Web Share
 docs/especificacao.md        especificação do produto
 ```
 
@@ -67,5 +81,6 @@ docs/especificacao.md        especificação do produto
 
 1. **As APIs reais não foram testadas.** O ambiente em que o código foi escrito não tinha acesso à Open Library nem à BrasilAPI. Os parsers seguem a documentação das duas e os testes usam respostas simuladas. Antes de confiar no catálogo: rode `npm run dev` e teste os 12 livros da checklist em `docs/especificacao.md` (seção 5.8), confirmando editoras, páginas e **CORS** (chamadas feitas direto do navegador). Se o CORS bloquear, será preciso um proxy simples.
 2. **Benchmark do Brasil.** O valor 4,36 é de **livros por leitor nos últimos 3 meses** (Retratos da Leitura 2024), não uma média anual, e os demais países são médias anuais. Isso distorce a comparação e o selo "Leitor Voraz". Decida qual métrica usar (por exemplo, o dado de 2019: cerca de 5 livros por ano por brasileiro, ~2,5 lidos inteiros) e ajuste `src/data/benchmarks.ts`.
-3. **Fontes dos benchmarks** têm anos e metodologias diferentes (alguns de 2005 a 2015). O app mostra a fonte e um aviso em cada comparação.
-4. **Comparação por idade é qualitativa**: não existe dado público por idade exata.
+3. **Capas na imagem compartilhada (CORS) não foram verificadas ao vivo.** Para desenhar no canvas, o servidor da capa precisa enviar o cabeçalho CORS. Não consegui acessar `covers.openlibrary.org` daqui. O código trata a falha: a capa que não carregar vira um bloco com a inicial do título, e o resto da imagem sai normal. Se na prática todas falharem, será preciso um pequeno proxy de imagens. Teste no seu navegador com um livro real.
+4. **Fontes dos benchmarks** têm anos e metodologias diferentes (alguns de 2005 a 2015). O app mostra a fonte e um aviso em cada comparação.
+5. **Comparação por idade é qualitativa**: não existe dado público por idade exata.

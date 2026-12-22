@@ -137,10 +137,11 @@ with sync_playwright() as p:
     show.click()
     expect(page.get_by_test_id("slide-total")).to_be_visible()
     check(page.get_by_test_id("total-books").inner_text() == "1", "resultados (1 livro): total = 1")
+    check(page.get_by_test_id("cover-grid").locator("li").count() == 1, "resultados (1 livro): cartão 1 mostra a capa do livro")
     check("215" in page.get_by_test_id("slide-total").inner_text(), "resultados (1 livro): total de páginas = 215")
     page.screenshot(path=f"{SHOTS}/07-resultado-1.png")
     seen = ["total"]
-    for sid in ["pace", "favorites", "projection", "brazil", "country", "age", "badge"]:
+    for sid in ["pace", "highlights", "projection", "brazil", "country", "age", "badge", "favoriteBook"]:
         page.get_by_role("button", name="Próximo").click()
         expect(page.get_by_test_id(f"slide-{sid}")).to_be_visible()
         seen.append(sid)
@@ -153,10 +154,15 @@ with sync_playwright() as p:
             check(("Ainda é cedo" in txt) or ("≈" in txt), "resultados (1 livro): projeção não quebra")
         if sid == "badge":
             check(page.get_by_test_id("badge-label").inner_text() == "Leitor Casual", "resultados (1 livro): selo Leitor Casual")
-    check(len(seen) == 8, "resultados: 8 cartões percorridos")
+        if sid == "favoriteBook":
+            check(page.get_by_test_id("hero-book").is_visible(), "resultados (1 livro): favorito já vem escolhido")
+    check(len(seen) == 9, "resultados: 9 cartões percorridos")
     check(page.get_by_role("button", name="Próximo").is_disabled(), "resultados: 'Próximo' desabilita no último cartão")
     page.screenshot(path=f"{SHOTS}/09-selo.png")
     page.get_by_role("button", name="Voltar aos meus livros").click()
+
+    # 5b) cartão 1 mostra a capa do livro
+    # (verificado de novo no teste de compartilhamento: e2e/share.py)
 
     # 6) Segundo livro (edição sem páginas → estimativa da obra) e resultados atualizados
     page.get_by_test_id("add-another").click()

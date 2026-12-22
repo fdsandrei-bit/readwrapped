@@ -3,7 +3,7 @@ import { useState } from 'react';
 interface Props {
   url: string | null;
   title: string;
-  size?: 'sm' | 'md';
+  size?: 'sm' | 'md' | 'fill' | 'hero';
 }
 
 export function Cover({ url, title, size = 'md' }: Props) {
