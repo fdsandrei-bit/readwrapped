@@ -12,6 +12,10 @@ Um "Wrapped" de leitura pessoal, no estilo do Spotify Wrapped, que funciona **em
 
 Os resultados são um carrossel de 9 cartões: total de livros e páginas **com as capas de todos os livros lidos**, páginas por dia, destaques (categoria, autor e editora), projeção até o fim do ano, comparação com o Brasil, comparação com outro país à escolha, comparação por faixa etária, selo de leitor e **livro favorito do ano** (a pessoa escolhe entre as capas; com um único livro ele já vem escolhido). Tudo funciona com um único livro; a projeção avisa quando há poucos dados.
 
+## Analytics (Vercel)
+
+O app inclui o **Vercel Web Analytics** (`@vercel/analytics`), que mede visitas e páginas sem cookies. Ele só envia dados no build de produção e só funciona com o site hospedado na Vercel: ative em *Vercel → projeto → Analytics → Enable* e faça um novo deploy. Em outro hospedeiro (GitHub Pages, por exemplo) o script não existe e nada é enviado. Se o site passar a coletar dados pessoais ou a usar a conta (login), vale mencionar o uso de analytics na política de privacidade.
+
 ## Compartilhar
 
 Cada cartão vira uma imagem vertical **PNG 1080×1920** (formato de stories), gerada no próprio navegador com canvas, sem dependências e sem servidor:
